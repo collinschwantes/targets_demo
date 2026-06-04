@@ -1,0 +1,181 @@
+---
+title: "Targets: An R pipeline framework"
+format: revealjs
+editor: visual
+---
+
+### Today's talk
+
+- What is targets?
+- What problem does it solve?
+- How does it fit into a reproducibility framework
+
+
+# Brief introduction to Targets
+
+- Targets is an R package that makes analysis workflows more reproducible by nudging users to implement best practices in R.
+- A user creates a list of steps, each step is composed of a function and an object, targets figures out the dependencies between the steps and executes them in the proper order. 
+- Outputs are stored and only re-written if something changes 
+
+## History lesson
+
+- Previous R best practices relied on creating a collection of scripts, usually named 01-get_data.R, 02-clean_data.R, 03-make_model.R OR relied on notebooks. 
+- Creates challenges for current and future users
+    - Was the environment clean when I ran the code? 
+    - Am I using the latest version of the modeling function?
+    - Do I need to load different packages between scripts?
+    - Are there namespace conflicts?
+    - How does the code base grow?
+
+::: notes
+Previous R best practices relied on creating a collection of scripts that had to be run in a certain order OR relied on composing code in a notebook.
+
+The biggest draw back to both of these approaches is that you may be running an analysis for literally hours only to discover you never loaded the latest version of the modeling function into your environment. 
+
+
+:::
+
+
+## Spaghetti code: an example
+
+
+::::: columns
+::: {.column width="50%"}
+  ![Grad student](img/researcher.png)
+:::
+
+::: {.column width="50%"}
+```
+├── Ambush bug results_prelim_cjs.docx
+├── Ambush reflectance code.R
+├── Ambush_032715.csv
+├── Ambush_170627.csv
+├── Ambush_170627_quicksave.csv
+├── BEAS-D-16-00582.pdf
+├── BEAS-S-16-00489.pdf
+├── Block 1.csv
+├── Designvisb1.pdf
+├── Duration_plot.pdf
+├── Floral Choice Concise.Rproj
+├── Floral Choice.R
+├── Floral Choice_11-10-2017 alc.docx
+├── Floral Choice_2-19-18_CJS.docx
+├── Floral Choice_20171109.docx
+├── Floral Choice_20180213_CJS.docx
+├── Floral Choice_6-27-2017 alc.docx
+├── Floral_Choice_FlowerUR.R
+├── Floral_choice_Sex.R
+├── Graphic for pairs.R
+├── Nectar_plot.png
+├── Question and Answer for stackoverflow.Rmd
+├── Question_and_Answer_for_stackoverflow.html
+├── README.md
+├── Random Treatments.R
+├── Reflectance bugs.csv
+├── Schwantes et al Insect Behavior MS revised 9-25-18_cjs.docx
+├── StackOverflow Answer.R
+├── Study_system.R
+├── Vists_plot.pdf
+├── beetle_031915.csv
+├── dorsal45.csv
+├── figures
+│   ├── Designvisb1.eps
+│   ├── Reflectance_FemaleFlowerf3.png
+│   ├── Sunflower Densities_040615a.csv
+│   ├── duration_plot.eps
+│   ├── fig_1.tiff
+│   ├── fig_2.eps
+│   ├── fig_3.eps
+│   ├── fig_4.eps
+│   ├── study_orgs copy.tiff
+│   ├── study_orgs.png
+│   ├── visit_plot
+│   └── visit_plot.eps
+└── license
+```
+:::
+::::: 
+
+::: notes
+
+
+But the reality of R code bases is much different. How many people are familiar with the term spaghetti code?
+
+This is the code from a chapter in my master's thesis written ~11 years ago. This young fellow had taken a couple of bioinformatics and stats courses, participated regularly in several journal clubs focused on quantitative analysis, and was a heavy stackoverflow user, but he didn't have much guidance in the way of organizing code and making code interpretable to outside users.   
+
+Where would you even start to if you wanted to run this code?
+
+How would you check for namespace conflicts?
+
+How do I know if any of these scripts have dependencies?
+
+This code is extremely brittle.
+
+:::
+
+## Targets: detangles your R workflow
+
+::::: columns
+::: {.column width="50%"}
+![targets pipeline](img/pipeline.png)
+:::
+::: {.column width="50%"}
+
+```
+├── LICENSE.md
+├── data
+|   ├── Ambush_032715.csv
+├── R
+│   ├── clean_data.R
+│   ├── get_data.R
+│   ├── make_glm.R
+│   └── plot_landing.R
+├── README.md
+├── _targets.R
+├── notebooks
+│   └── floral_choice.Rmd
+├── packages.R
+└── targets_demo.Rproj
+
+```
+:::
+::::: 
+
+```
+# to run the pipeline in the proper order call
+tar_make()
+``` 
+
+## Targets: detangles your R workflow
+
+
+- Makes dependencies between targets explicit
+- Does not allow namespace conflicts for targets
+- Gives users space to create extensible pipelines
+- Forces users to write functions and encourages modular code -- this is great for debugging, tuning, and refactoring
+- Expects files to live in certain folders (this is flexible)
+
+
+## Targets: Reproducibility
+
+- Always starts from a clean environment
+- Always loads most recent data and functions
+- Nudges users towards literate coding practices
+- Encourages modular code that is easier to interpret
+- The opinionated framework eases collaboration 
+- Clear how code should be executed 
+
+## Targets: Computational efficiency
+
+- Only re-runs outdated steps
+- Parallelizes processes where possible
+- Can be used with many different data formats
+- Good documentation and integration with remote compute resources (HPC or Cloud)
+
+
+
+## Take aways
+
+1. Targets is a flexible framework that improves efficiency/organization on complicated projects  
+2. Targets may be overkill for analyses/processes that can be accomplished in a single script/notebook 
+3. Targets fits well into the guiding principles of reproducibility and steers us towards more reproducible workflows  

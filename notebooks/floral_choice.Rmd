@@ -1,0 +1,10 @@
+---
+title: "floral_choice"
+output: html_document
+---
+
+Figure for prob landing
+
+```{r}
+tar_read(prob_landing_figure)
+```

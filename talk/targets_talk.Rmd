@@ -1,0 +1,49 @@
+---
+title: "Targets: An R pipeline framework"
+author: "Collin Schwantes"
+date: "2026-06-04"
+output: ioslides_presentation
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+
+
+
+## Targets: detangle your code
+
+- R is a programming language largely used by academic researchers and data scientists. 
+
+![targets log](img/targets_logo.svg)
+
+
+<div class="notes">
+Hey Everyone - my name is Collin Schwantes and today I'm going to be talk about the targets package. 
+
+Quick question - how many people enjoy spaghetti? 
+what about spaghetti code? 
+
+
+</div>
+
+
+## Slide with Bullets
+
+- Bullet 1
+- Bullet 2
+- Bullet 3
+
+## Slide with R Output
+
+```{r cars, echo = TRUE}
+summary(cars)
+```
+
+## Slide with Plot
+
+```{r pressure}
+plot(pressure)
+```
+
