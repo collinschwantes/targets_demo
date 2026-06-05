@@ -1,6 +1,18 @@
-# r-reproducible-repo
+# targets demo
 
-The repository provides a template for reproducible R projects. It uses [`{targets}`](https://books.ropensci.org/targets/) to manage code execution (among other things) and [`{renv}`](https://rstudio.github.io/renv/index.html) to manage packages. Compute environments are managed via [docker](https://rocker-project.org/) and continuous integration happens in [github actions](https://docs.github.com/en/actions).
+This repo is meant to demonstrate the utility of targets in a brief demonstration.
+
+
+to run the pipeline call
+
+```
+targets::tar_make()
+```
+
+
+### How to use this repo
+
+The repository was created from a template for reproducible R projects. It uses [`{targets}`](https://books.ropensci.org/targets/) to manage code execution (among other things) and [`{renv}`](https://rstudio.github.io/renv/index.html) to manage packages. Compute environments are managed via [docker](https://rocker-project.org/) and continuous integration happens in [github actions](https://docs.github.com/en/actions).
 
 ## How to use the template
 

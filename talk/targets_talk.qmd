@@ -170,7 +170,7 @@ tar_make()
 - Only re-runs outdated steps
 - Parallelizes processes where possible
 - Can be used with many different data formats
-- Good documentation and integration with remote compute resources (HPC or Cloud)
+- Good documentation for integration with remote compute resources (HPC or Cloud)
 
 
 
@@ -178,4 +178,8 @@ tar_make()
 
 1. Targets is a flexible framework that improves efficiency/organization on complicated projects  
 2. Targets may be overkill for analyses/processes that can be accomplished in a single script/notebook 
-3. Targets fits well into the guiding principles of reproducibility and steers us towards more reproducible workflows  
+3. Targets fits well with the principles of reproducibility  and steers us towards creating FAIR workflows 
+
+## IRL pipeline
+
+![virion](img/virion_pipeline.png)

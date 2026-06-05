@@ -9,22 +9,21 @@ dotenv::load_dot_env()
 ## Load functions stored in /R 
 targets::tar_source()
 
-## logical collection of targets that does some task
-example_tar_plan <- tar_plan(
-  
-  # tar_target(targets_are_nouns, functions_are_verbs(arg)) 
-  
-)
 
-example_tar_plan2 <- tar_plan(
-  
+floral_choice <- tar_plan(
+  # get the data
    tar_target(data, get_data(arg)),
-   tar_target(data_cleaned, clean_data(data))
-  
+  # clean the data
+    tar_target(data_cleaned, clean_data(data)),
+  # model the data
+   tar_target(glm_landing, make_glm(data_cleaned)),
+  # make figures
+   tar_target(prob_landing_figure, plot_landing(glm_landing, data_cleaned)),
+  # combine everything into an R markdown notebook
+   tar_render(floral_choice_markdown,path = "notebooks/floral_choice.rmd")
 )
 
 # add tar_plan outputs to this list to have targets make them.
 list(
-  example_tar_plan,
-  example_tar_plan2
+  floral_choice
 )

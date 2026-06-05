@@ -8,3 +8,7 @@ Figure for prob landing
 ```{r}
 tar_read(prob_landing_figure)
 ```
+
+```
+targets::use_targets() # creates a minimal _targets.R file
+```
